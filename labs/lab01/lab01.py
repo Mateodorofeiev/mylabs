@@ -20,6 +20,7 @@ passwords = [
     "password1",
     "Adv@nced123",
     "ybersecurada",
+
 ]
 
 # Критерії складності пароля
