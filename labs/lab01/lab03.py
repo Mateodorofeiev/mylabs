@@ -6,7 +6,9 @@ import sys
 from datetime import datetime
 
 # Підключення спільного модуля даних
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../../mylabs/")))
+sys.path.append(
+    os.path.abspath(os.path.join(os.path.dirname(__file__), "../../mylabs/"))
+)
 from shared.student import GROUP_NAME, STUDENT_NAME, VARIANT_NUMBER
 
 print(f"Студент: {STUDENT_NAME} | Варіант: {VARIANT_NUMBER} | Група: {GROUP_NAME}\n")
@@ -156,6 +158,7 @@ def main():
         ("data_analyst", "DataVault771341!"),
         ("cloud_support", "AWSCloud#50012345"),
         ("service_bot", "AutoBotKey#121234"),
+        ("", "alex"),
     )
 
     try:
@@ -176,7 +179,7 @@ def main():
             login("unknown", "DataVault771341!"),
         )
 
-    except (FileNotFoundError, PermissionError, IOError) as e:
+    except (OSError, FileNotFoundError, PermissionError) as e:
         print(f"Помилка файлової системи: {e}")
     except (ValueError, ValidationError) as e:
         print(f"Помилка валідації даних: {e}")

@@ -34,13 +34,12 @@ def _category_exists(connection: sqlite3.Connection, category_id: int) -> bool:
 
 
 def _fetch_record(connection: sqlite3.Connection, record_id: int) -> dict | None:
-    row = connection.execute(
-        RECORD_SELECT + " WHERE r.id = ?", (record_id,)
-    ).fetchone()
+    row = connection.execute(RECORD_SELECT + " WHERE r.id = ?", (record_id,)).fetchone()
     return _row_to_dict(row) if row else None
 
 
 # ---------- Категорії ----------
+
 
 def list_categories() -> list[dict]:
     """Усі категорії за зростанням id."""
@@ -79,6 +78,7 @@ def delete_category(category_id: int) -> None:
 
 
 # ---------- Записи ----------
+
 
 def get_record(record_id: int) -> dict:
     """Отримати запис за id."""

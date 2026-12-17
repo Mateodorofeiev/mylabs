@@ -18,7 +18,7 @@ SERVICES = {22: "SSH", 53: "DNS", 80: "HTTP", 443: "HTTPS", 3389: "RDP"}
 # Регулярні вирази для перевірки валідності IP-адрес та доменів
 OCTET = r"(25[0-5]|2[0-4]\d|1?\d?\d)"
 IP_RE = re.compile(rf"^{OCTET}(\.{OCTET}){{3}}$")
-DOMAIN_RE = re.compile(r"^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$", re.I)
+DOMAIN_RE = re.compile(r"^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$", re.IGNORECASE)
 
 
 @dataclass
@@ -35,9 +35,7 @@ class ScanResult:
 
 def is_valid_host(host: str) -> bool:
     """Перевіряє, чи є введений рядок коректною IP-адресою, доменом або 'localhost'."""
-    return bool(
-        IP_RE.match(host) or DOMAIN_RE.match(host) or host == "localhost"
-    )
+    return bool(IP_RE.match(host) or DOMAIN_RE.match(host) or host == "localhost")
 
 
 def load_targets(path: Path) -> list[dict]:
@@ -70,7 +68,7 @@ def check_target(host: str, port: int, timeout: float) -> ScanResult:
         with socket.create_connection((host, port), timeout=timeout):
             elapsed = (time.perf_counter() - start) * 1000  # Переводимо в мілісекунди
             return ScanResult(host, port, service, "ONLINE", elapsed, "OK")
-    except socket.timeout:
+    except TimeoutError:
         # Сервер не відповів вчасно
         return ScanResult(host, port, service, "OFFLINE", None, "Timeout")
     except socket.gaierror:
@@ -83,7 +81,9 @@ def check_target(host: str, port: int, timeout: float) -> ScanResult:
 
 def print_table(results: list[ScanResult]) -> None:
     """Виводить гарно відформатовану таблицю з результатами сканування в консоль."""
-    print(f"{'Target Host':<26}{'Port':<7}{'Service':<9}{'Status':<9}{'Response':<12}Notes")
+    print(
+        f"{'Target Host':<26}{'Port':<7}{'Service':<9}{'Status':<9}{'Response':<12}Notes"
+    )
     print("-" * 75)
     for r in results:
         rt = f"{r.response_time:.1f} ms" if r.response_time is not None else "-"
@@ -99,9 +99,21 @@ def print_stats(results: list[ScanResult]) -> None:
 
     print("\n=== Scan Statistics ===")
     print(f"Total Scanned : {total}")
-    print(f"Online        : {online} ({online / total * 100:.1f}%)" if total > 0 else "Online        : 0 (0.0%)")
-    print(f"Offline       : {offline} ({offline / total * 100:.1f}%)" if total > 0 else "Offline       : 0 (0.0%)")
-    print(f"Invalid       : {invalid} ({invalid / total * 100:.1f}%)" if total > 0 else "Invalid       : 0 (0.0%)")
+    print(
+        f"Online        : {online} ({online / total * 100:.1f}%)"
+        if total > 0
+        else "Online        : 0 (0.0%)"
+    )
+    print(
+        f"Offline       : {offline} ({offline / total * 100:.1f}%)"
+        if total > 0
+        else "Offline       : 0 (0.0%)"
+    )
+    print(
+        f"Invalid       : {invalid} ({invalid / total * 100:.1f}%)"
+        if total > 0
+        else "Invalid       : 0 (0.0%)"
+    )
 
 
 def save_csv(results: list[ScanResult], out_csv: Path) -> None:
@@ -143,9 +155,18 @@ def main() -> None:
     """Точка входу в програму: обробка аргументів командного рядка та запуску сканера."""
     parser = argparse.ArgumentParser(description="Network Service Availability Scanner")
     # Аргументи командного рядка, які передає користувач
-    parser.add_argument("--targets", required=True, type=Path, help="Шлях до JSON зі списком цілей")
-    parser.add_argument("--timeout", default=2.0, type=float, help="Таймаут підключення (сек)")
-    parser.add_argument("--out-csv", default=Path("data/scan_results.csv"), type=Path, help="CSV-файл результату")
+    parser.add_argument(
+        "--targets", required=True, type=Path, help="Шлях до JSON зі списком цілей"
+    )
+    parser.add_argument(
+        "--timeout", default=2.0, type=float, help="Таймаут підключення (сек)"
+    )
+    parser.add_argument(
+        "--out-csv",
+        default=Path("data/scan_results.csv"),
+        type=Path,
+        help="CSV-файл результату",
+    )
     parser.add_argument("--verbose", action="store_true", help="Детальне логування")
     args = parser.parse_args()
 

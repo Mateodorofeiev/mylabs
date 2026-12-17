@@ -3,7 +3,9 @@ import random
 import sys
 
 # Підключення спільного модуля даних
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../../mylabs/")))
+sys.path.append(
+    os.path.abspath(os.path.join(os.path.dirname(__file__), "../../mylabs/"))
+)
 from shared.student import GROUP_NAME, STUDENT_NAME, VARIANT_NUMBER
 
 print(f"Студент: {STUDENT_NAME} | Варіант: {VARIANT_NUMBER}\n| Група: {GROUP_NAME}\n")
@@ -20,7 +22,8 @@ passwords = [
     "password1",
     "Adv@nced123",
     "ybersecurada",
-
+    "Cyb3r$hield#2026",
+    "qwerty",
 ]
 
 # Критерії складності пароля
@@ -71,7 +74,10 @@ for a in passwords:
         strenght = "потужний пароль"
     elif safe_criteria:
         strenght = "середній"
-    elif len(a) >= min_length and (has_digit or has_upper or has_lower or has_special):
+    elif (
+        len(a) >= min_length
+        and sum([has_digit, has_upper, has_lower, has_special]) >= 2
+    ):
         strenght = "Задовільнено"
     else:
         strenght = "слабий пароль"

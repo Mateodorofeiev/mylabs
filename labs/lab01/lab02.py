@@ -2,7 +2,9 @@ import os
 import sys
 
 # 1. Імпорт індивідуальних параметрів студента
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../../mylabs/")))
+sys.path.append(
+    os.path.abspath(os.path.join(os.path.dirname(__file__), "../../mylabs/"))
+)
 from shared.student import GROUP_NAME, STUDENT_NAME, VARIANT_NUMBER
 
 print(f"Студент: {STUDENT_NAME} | Варіант: {VARIANT_NUMBER} | Група: {GROUP_NAME}\n")

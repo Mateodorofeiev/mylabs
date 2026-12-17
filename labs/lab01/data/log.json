@@ -214,5 +214,95 @@
         "user": "unknown",
         "result": "failure",
         "timestamp": "2026-12-10 23:13:44"
+    },
+    {
+        "event": "login",
+        "user": "developer_alex",
+        "result": "success",
+        "timestamp": "2026-12-11 07:06:38"
+    },
+    {
+        "event": "login",
+        "user": "dmytro_admin",
+        "result": "failure",
+        "timestamp": "2026-12-11 07:06:38"
+    },
+    {
+        "event": "login",
+        "user": "unknown",
+        "result": "failure",
+        "timestamp": "2026-12-11 07:06:38"
+    },
+    {
+        "event": "login",
+        "user": "developer_alex",
+        "result": "success",
+        "timestamp": "2026-12-11 07:13:52"
+    },
+    {
+        "event": "login",
+        "user": "dmytro_admin",
+        "result": "failure",
+        "timestamp": "2026-12-11 07:13:52"
+    },
+    {
+        "event": "login",
+        "user": "unknown",
+        "result": "failure",
+        "timestamp": "2026-12-11 07:13:52"
+    },
+    {
+        "event": "login",
+        "user": "developer_alex",
+        "result": "success",
+        "timestamp": "2026-12-11 08:13:02"
+    },
+    {
+        "event": "login",
+        "user": "dmytro_admin",
+        "result": "failure",
+        "timestamp": "2026-12-11 08:13:02"
+    },
+    {
+        "event": "login",
+        "user": "unknown",
+        "result": "failure",
+        "timestamp": "2026-12-11 08:13:02"
+    },
+    {
+        "event": "login",
+        "user": "developer_alex",
+        "result": "success",
+        "timestamp": "2026-12-11 08:16:10"
+    },
+    {
+        "event": "login",
+        "user": "dmytro_admin",
+        "result": "failure",
+        "timestamp": "2026-12-11 08:16:10"
+    },
+    {
+        "event": "login",
+        "user": "unknown",
+        "result": "failure",
+        "timestamp": "2026-12-11 08:16:10"
+    },
+    {
+        "event": "login",
+        "user": "developer_alex",
+        "result": "success",
+        "timestamp": "2026-12-11 08:16:23"
+    },
+    {
+        "event": "login",
+        "user": "dmytro_admin",
+        "result": "failure",
+        "timestamp": "2026-12-11 08:16:23"
+    },
+    {
+        "event": "login",
+        "user": "unknown",
+        "result": "failure",
+        "timestamp": "2026-12-11 08:16:23"
     }
 ]

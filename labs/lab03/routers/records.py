@@ -84,7 +84,9 @@ def list_records(
     responses={**NOT_FOUND, **CONFLICT},
 )
 def create_records_bulk(
-    payload: Annotated[list[RecordCreate], Body(min_length=BULK_MIN, max_length=BULK_MAX)],
+    payload: Annotated[
+        list[RecordCreate], Body(min_length=BULK_MIN, max_length=BULK_MAX)
+    ],
 ) -> list[dict]:
     """Атомарно створити від 1 до 100 записів: усі або жодного."""
     try:
